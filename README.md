@@ -2,6 +2,29 @@
 
 Current milestone: **6 - Kafka events**. Task Tracker publishes completion events to Kafka after commit. The notification service consumes them asynchronously. Compose runs both Java services, PostgreSQL, and one local Kafka broker.
 
+## Explore the APIs with Swagger UI
+
+After `docker compose up --build -d` and application startup, open:
+
+- Task Tracker: http://127.0.0.1:8080/swagger-ui.html
+- Notifications: http://127.0.0.1:8081/swagger-ui.html
+
+Use your configured `APP_PORT` or `NOTIFICATION_PORT` if they differ. Each service also exposes its OpenAPI JSON at `/v3/api-docs` and YAML at `/v3/api-docs.yaml`. Springdoc generates this description from controllers, DTOs, validation constraints, and documentation annotations; Swagger UI renders it as an interactive client.
+
+To exercise the whole flow in your browser:
+
+1. Open the Task Tracker UI and expand **Tasks**.
+2. Execute **POST /api/tasks** using its example body. Copy the returned task ID.
+3. Execute **GET /api/tasks/{id}**, supplying that ID.
+4. Execute **PUT /api/tasks/{id}**, supplying both `title` and `completed`.
+5. Execute **PATCH /api/tasks/{id}/complete** to publish a completion event.
+6. Open the notification UI and execute **GET /api/notifications**. Repeat after a short wait if Kafka processing has not finished yet.
+7. Execute **DELETE /api/tasks/{id}**, then fetch it again to inspect the 404 response.
+
+Request examples are prefilled, and operations show expected success and error responses. These requests act on the running application, so create/update/delete change your actual local task data. Swagger UI covers the REST APIs; Kafka topic, retry, duplicate, and DLT exercises remain in the milestone 6 guide below.
+
+The relevant annotations are `@OpenAPIDefinition` / `@Info` for API metadata, `@Tag` for grouping, `@Operation` for endpoint explanations, `@ApiResponse` for HTTP results, and `@Schema` for field examples. The Springdoc starter is added to each Maven project. Rebuild the Docker images after pulling this change.
+
 ## Start with Docker Compose (milestone 4)
 
 Requires Docker Desktop running in **Linux containers** mode with Docker Compose v2. Docker builds the Java app, so this path does not require Java, Maven, or PostgreSQL installed on your host.
@@ -435,7 +458,7 @@ When ready, say **"I learned milestone 6"**. Next is a local Kubernetes deployme
 
 ## GitHub collaboration workflow
 
-Milestone 6 uses issue #3 and branch `feature/kafka-task-notifications`, with a draft PR based on the still-open milestone 5 branch. Merge PR #2 first, then retarget the Kafka PR to `main` before merging it. No PR is automatically merged here. Milestone 5 uses issue #1 and branch `feature/task-completion-notifications`. Changes are proposed through a pull request instead of a direct push to `main`. Read its diff, inspect the CI checks, and discuss anything unclear before merging. A description containing `Closes #1` links the implementation and closes the issue when the PR merges into the default branch. Reviewing your own diff is useful practice; review contributions on your profile come from submitting reviews of others' pull requests.
+Use an issue to describe a milestone, a feature branch to implement it, and a pull request to review its diff and CI results before merging into `main`. Milestone 5 is tracked by issue #1 and PR #2; milestone 6 by issue #3 and PR #4. A description containing `Closes #<issue-number>` links the work and closes the issue when it merges into the default branch. For stacked feature branches, merge the earlier PR first, then retarget the dependent PR to `main`. Reviewing your own diff is useful practice; review contributions on your profile come from submitting reviews of others' pull requests.
 
 ## GitHub Actions
 
