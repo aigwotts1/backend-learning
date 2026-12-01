@@ -11,6 +11,8 @@ After `docker compose up --build -d` and application startup, open:
 
 Use your configured `APP_PORT` or `NOTIFICATION_PORT` if they differ. Each service also exposes its OpenAPI JSON at `/v3/api-docs` and YAML at `/v3/api-docs.yaml`. Springdoc generates this description from controllers, DTOs, validation constraints, and documentation annotations; Swagger UI renders it as an interactive client.
 
+Quick validation check: in Swagger UI, submit POST `/api/tasks` with `{"title":"   "}`. Expect HTTP 400 and an `errors.title` message. After a successful DELETE, expect HTTP 204 with an empty response body.
+
 To exercise the whole flow in your browser:
 
 1. Open the Task Tracker UI and expand **Tasks**.
