@@ -25,6 +25,8 @@ To exercise the whole flow in your browser:
 
 Request examples are prefilled, and operations show expected success and error responses. These requests act on the running application, so create/update/delete change your actual local task data. Swagger UI covers the REST APIs; Kafka topic, retry, duplicate, and DLT exercises remain in the milestone 6 guide below.
 
+Completion exercise in Swagger UI: execute PATCH `/api/tasks/{id}/complete` twice for the same task without reopening it. Wait for Kafka processing, then execute GET `/api/notifications` and compare entries by `taskId`; that completion should produce one notification. Next, use PUT with both the title and `completed: false`, then complete the task again to observe a second notification for the new completion.
+
 The relevant annotations are `@OpenAPIDefinition` / `@Info` for API metadata, `@Tag` for grouping, `@Operation` for endpoint explanations, `@ApiResponse` for HTTP results, and `@Schema` for field examples. The Springdoc starter is added to each Maven project. Rebuild the Docker images after pulling this change.
 
 ## Start with Docker Compose (milestone 4)
