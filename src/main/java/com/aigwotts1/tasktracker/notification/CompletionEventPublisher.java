@@ -8,7 +8,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
-// Kafka Producer for task completion Events
+// Kafka Producer for Task completion Events
 public class CompletionEventPublisher {
     public static final String TOPIC = "task-completed";
     private static final Logger log = LoggerFactory.getLogger(CompletionEventPublisher.class);
