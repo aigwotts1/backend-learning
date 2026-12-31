@@ -8,7 +8,7 @@ import org.springframework.kafka.config.TopicBuilder;
 
 @Configuration
 @Profile("!test")
-// Configuration for Kafka Topics Used by the application. Topics are created automatically on startup if they do not exist.
+// Configuration for Kafka Topics Used by the Application. Topics are created automatically on startup if they do not exist.
 public class KafkaTopicConfiguration {
     @Bean
     NewTopic taskCompletedTopic() {
